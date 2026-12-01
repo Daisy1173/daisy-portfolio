@@ -70,6 +70,16 @@
   let renderedLocation;
   const scrollPositions = new Map();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const videoObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const { target: video, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      videoObserver.unobserve(video);
+      const connection = navigator.connection;
+      if (!connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType)) {
+        video.preload = "metadata";
+      }
+    }
+  }, { rootMargin: "240px 0px" }) : null;
   history.scrollRestoration = "manual";
 
   function languageFromUrl() {
@@ -475,6 +485,7 @@
     const figure = node("figure", "media" + (block.portrait ? " is-portrait" : ""));
     const video = makeVideo(block);
     figure.append(video);
+    videoObserver?.observe(video);
     if (block.caption) figure.append(node("figcaption", "", t(block.caption)));
     return figure;
   }
@@ -901,6 +912,7 @@
   function render() {
     pageEvents.abort();
     pageEvents = new AbortController();
+    videoObserver?.disconnect();
     for (const video of app.querySelectorAll("video")) video.pause();
     const { categoryId, category, project, isArchive, missing } = readRoute();
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";

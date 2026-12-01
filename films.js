@@ -93,7 +93,7 @@ window.portfolioContent.film = {
         {
           type: "film-media",
           video: {
-            src: "assets/iud.mp4",
+            src: "assets/iud.mp4?v=2",
             poster: "assets/iud-cover.jpg",
             portrait: true,
             caption: { zh: "《被遗忘的节育环》成片", en: "The Forgotten IUD · Full film" },
@@ -144,13 +144,13 @@ window.portfolioContent.film = {
         en: "A short film for public health education. A series of foreground wipes connects the physical changes and everyday pressures from before pregnancy to after childbirth.",
       },
       showTease: false,
-      cover: "assets/motherhood-official-poster.png",
+      cover: "assets/motherhood-web-poster.webp",
       blocks: [
         {
           type: "film-media",
           video: {
-            src: "assets/motherhood.mp4",
-            poster: "assets/motherhood-official-poster.png",
+            src: "assets/motherhood.mp4?v=2",
+            poster: "assets/motherhood-web-poster.webp",
             caption: { zh: "《生之育之》成片", en: "To Bear, to Raise · Full film" },
           },
           stills: {
@@ -188,7 +188,7 @@ window.portfolioContent.film = {
       blocks: [
         {
           type: "video",
-          src: "assets/mosquitoes.mp4",
+          src: "assets/mosquitoes.mp4?v=2",
           poster: "assets/mosquitoes-official-poster.png",
           caption: { zh: "《蚊子》成片 · 建议开声音观看", en: "Mosquitoes · Full film, best watched with sound" },
         },
