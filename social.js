@@ -368,6 +368,7 @@ window.portfolioContent = window.portfolioContent || {};
           {
             type: 'video',
             src: 'assets/bite-soup.mp4?v=2',
+            feishuUrl: 'https://uvzichdkrj.feishu.cn/minutes/obcnkb2ow3fdss8w7m4hu762?from=from_copylink',
             poster: 'assets/bite-official-poster.jpg',
             caption: { zh: '《肥西老母鸡汤》成片', en: 'Feixi Hen Soup · Full film' },
           },

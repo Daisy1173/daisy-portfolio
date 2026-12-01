@@ -506,6 +506,19 @@ strong { font-weight: 600; }
 .reels a { display: block; }
 .reels a:hover img { filter: brightness(.93); }
 figcaption { margin-top: .6rem; font-size: var(--caption-size); line-height: 1.58; color: var(--muted); }
+.media-watch.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  margin-block-end: .65rem;
+  padding: .35rem .8rem;
+  border-radius: .35rem;
+  background: #f3e1b7;
+  color: var(--ink);
+  font-size: var(--caption-size);
+  font-weight: 600;
+}
 .media video { width: 100%; background: #211a13; border-radius: .45rem; }
 .media.is-portrait { width: min(100%, 23rem, 46svh); }
 .media.is-portrait video { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; }

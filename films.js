@@ -31,6 +31,7 @@ window.portfolioContent.film = {
           type: "film-media",
           video: {
             src: "assets/documentary.mp4",
+            feishuUrl: "https://uvzichdkrj.feishu.cn/minutes/obcnkbpt3mm4g6efiztvzytz?from=from_copylink",
             poster: "assets/doc-cover.jpg",
             caption: { zh: "《深生不息》成片", en: "Life on the Clippers · Full film" },
           },
@@ -94,6 +95,7 @@ window.portfolioContent.film = {
           type: "film-media",
           video: {
             src: "assets/iud.mp4?v=2",
+            feishuUrl: "https://uvzichdkrj.feishu.cn/minutes/obcnkb413gd22a2x3qqhni8w?from=from_copylink",
             poster: "assets/iud-cover.jpg",
             portrait: true,
             caption: { zh: "《被遗忘的节育环》成片", en: "The Forgotten IUD · Full film" },
@@ -150,6 +152,7 @@ window.portfolioContent.film = {
           type: "film-media",
           video: {
             src: "assets/motherhood.mp4?v=2",
+            feishuUrl: "https://uvzichdkrj.feishu.cn/minutes/obcnkb9ae99z9898p45n2nnd?from=from_copylink",
             poster: "assets/motherhood-web-poster.webp",
             caption: { zh: "《生之育之》成片", en: "To Bear, to Raise · Full film" },
           },
@@ -189,6 +192,7 @@ window.portfolioContent.film = {
         {
           type: "video",
           src: "assets/mosquitoes.mp4?v=2",
+          feishuUrl: "https://uvzichdkrj.feishu.cn/minutes/obcnkb87s76gcde6496zu47s?from=from_copylink",
           poster: "assets/mosquitoes-official-poster.png",
           caption: { zh: "《蚊子》成片 · 建议开声音观看", en: "Mosquitoes · Full film, best watched with sound" },
         },

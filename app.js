@@ -47,6 +47,7 @@
     videoSamples: { zh: "视频示例", en: "Video examples" },
     videos: { zh: "母亲节系列视频", en: "Mother’s Day series videos" },
     play: { zh: "播放", en: "Play" },
+    watchOnFeishu: { zh: "在飞书观看成片", en: "Watch on Feishu" },
     previousVideo: { zh: "上一条视频", en: "Previous video" },
     nextVideo: { zh: "下一条视频", en: "Next video" },
     originalPost: { zh: "TikTok 原帖", en: "Original TikTok post" },
@@ -484,8 +485,17 @@
   function renderVideo(block) {
     const figure = node("figure", "media" + (block.portrait ? " is-portrait" : ""));
     const video = makeVideo(block);
+    if (block.feishuUrl) {
+      const watch = textLink(block.feishuUrl, words.watchOnFeishu, true);
+      watch.classList.add("media-watch");
+      const arrow = node("span", "", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      watch.append(arrow);
+      figure.append(watch);
+    } else {
+      videoObserver?.observe(video);
+    }
     figure.append(video);
-    videoObserver?.observe(video);
     if (block.caption) figure.append(node("figcaption", "", t(block.caption)));
     return figure;
   }
