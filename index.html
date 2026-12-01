@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e8">
+  <meta name="description" content="Daisy’s portfolio · Social media, brand strategy, global community and film.">
+  <title>Daisy’s portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="social.js"></script>
+  <script defer src="strategy-community.js"></script>
+  <script defer src="films.js"></script>
+  <script defer src="about.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <a class="site-brand text-link" href="#/">
+      <span class="link-label" lang="en">Daisy’s portfolio</span>
+    </a>
+    <div class="site-works" id="site-works">
+      <button type="button" class="work-toggle" id="work-toggle" aria-controls="work-navigation" aria-expanded="false">作品</button>
+      <nav class="primary-nav" id="work-navigation" aria-label="作品集板块"></nav>
+    </div>
+    <div class="site-header-actions">
+      <div class="languages" id="languages" role="group" aria-label="语言">
+        <button type="button" data-language="zh" aria-pressed="true" lang="zh-CN">中文</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-language="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <noscript>请启用 JavaScript 浏览作品集。 Please enable JavaScript to explore the portfolio.</noscript>
+</body>
+</html>
