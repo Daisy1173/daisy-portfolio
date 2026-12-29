@@ -1,6 +1,7 @@
 window.portfolioContent = window.portfolioContent || {};
 
 window.portfolioContent.about = {
+  displayName: "Daisy Zeng",
   basicTitle: { zh: "基本信息", en: "Profile" },
   basic: [
     { label: { zh: "姓名", en: "Name" }, value: { zh: "曾千芝", en: "Qianzhi Zeng (Daisy)" } },
@@ -21,23 +22,27 @@ window.portfolioContent.about = {
   experienceTitle: { zh: "实践经历", en: "Experience" },
   experience: [
     {
+      caseStudy: ["strategy", "palmx"],
       organization: { zh: "深圳易如万物科技有限公司", en: "PalmX" },
       role: { zh: "海外品牌营销", en: "International brand marketing" },
       period: { zh: "2026.07–2026.11", en: "Jul–Nov 2026" },
     },
     {
+      caseStudy: ["community", "bambu-lab"],
       organization: { zh: "深圳拓竹科技有限公司（Bambu Lab）", en: "Bambu Lab" },
       role: { zh: "海外社区运营", en: "Global community operations" },
       status: { zh: "实习", en: "Internship" },
       period: { zh: "2026.01–2026.06", en: "Jan–Jun 2026" },
     },
     {
+      caseStudy: ["social", "xtool"],
       organization: { zh: "深圳市创客工场科技有限公司（xTool）", en: "xTool" },
       role: { zh: "海外品牌营销", en: "International brand marketing" },
       status: { zh: "实习", en: "Internship" },
       period: { zh: "2025.03–2025.06", en: "Mar–Jun 2025" },
     },
     {
+      caseStudy: ["social", "bite-of-china"],
       organization: { zh: "广州叁川传媒广告有限公司", en: "Guangzhou Sanchuan Media & Advertising" },
       role: { zh: "新媒体运营", en: "Social media operations" },
       status: { zh: "实习", en: "Internship" },

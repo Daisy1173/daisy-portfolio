@@ -16,19 +16,17 @@
     about: { zh: "关于我", en: "About Me" },
     work: { zh: "作品", en: "Work" },
     allWork: { zh: "全部作品", en: "All projects" },
-    personalWork: { zh: "项目案例", en: "Project case studies" },
+    personalWork: { zh: "我的作品", en: "My work" },
     viewWork: { zh: "查看作品", en: "View work" },
     aboutIntro: { zh: "我做海外品牌营销、社媒与社区运营，也做影像创作。", en: "I work in global brand marketing, social media and community operations. I also make films." },
     missingPage: { zh: "找不到这个页面", en: "Page not found" },
     missingPageIntro: { zh: "可以从全部作品里找到对应的案例。", en: "Browse all projects to find the case study you’re looking for." },
-    scrollDown: { zh: "向下滑", en: "Scroll down" },
     contact: { zh: "聊聊机会", en: "Let’s talk" },
     contactIntro: { zh: "如果你想进一步了解我，或正在为团队寻找有相关经验的人，欢迎来信。", en: "If you’d like to get to know me better or you’re looking for someone with a background like mine, I’d love to hear from you." },
     downloadResume: { zh: "下载简历 PDF", en: "Download my résumé" },
     copyEmail: { zh: "复制邮箱", en: "Copy email" },
     emailCopied: { zh: "邮箱已复制。", en: "Email address copied." },
     copyEmailFallback: { zh: "请选中邮箱地址，手动复制。", en: "Select the email address to copy it manually." },
-    flowerHint: { zh: "点击花瓣，查看对应板块的作品。", en: "Select a petal to explore that section." },
     projectsHint: { zh: "点击项目，查看案例详情。", en: "Select a project to read the case study." },
     accountsHint: { zh: "点击账号名称，可在 TikTok 查看账号主页。", en: "Select an account name to open its TikTok profile." },
     onThisPage: { zh: "本页内容", en: "On this page" },
@@ -58,11 +56,11 @@
     skip: { zh: "跳过该帖", en: "Skip the post" },
   };
 
-  const petals = [
-    { id: "social", label: { zh: "社媒与增长", en: "Social Media & Growth" }, side: -1, vertical: -1, tint: "#f9d66b", ink: "#f2be42", angle: "145deg" },
-    { id: "strategy", label: { zh: "品牌策略", en: "Brand Strategy" }, side: 1, vertical: -1, tint: "#f6bc85", ink: "#eb984c", angle: "215deg" },
-    { id: "community", label: { zh: "海外社区", en: "Community Operations" }, side: -1, vertical: 1, tint: "#fae1a0", ink: "#f0c859", angle: "35deg" },
-    { id: "film", label: { zh: "编导与影像", en: "Film & video" }, side: 1, vertical: 1, tint: "#f6ce73", ink: "#edab45", angle: "310deg" },
+  const categories = [
+    { id: "social", label: { zh: "社媒与增长", en: "Social Media & Growth" } },
+    { id: "strategy", label: { zh: "品牌策略", en: "Brand Strategy" } },
+    { id: "community", label: { zh: "海外社区", en: "Community Operations" } },
+    { id: "film", label: { zh: "编导与影像", en: "Film & video" } },
   ];
 
   let language = initialLanguage();
@@ -128,7 +126,7 @@
     if (!categoryId) return { sectionId };
     if (categoryId === "about" && !projectId) return { sectionId: "about" };
     if (categoryId === "work" && !projectId) return { isArchive: true };
-    if (segments.length > 2 || !petals.some(petal => petal.id === categoryId)) return { missing: true };
+    if (segments.length > 2 || !categories.some(petal => petal.id === categoryId)) return { missing: true };
     const category = content[categoryId];
     const project = category.projects.find(item => item.id === projectId);
     if (projectId && !project) return { missing: true };
@@ -173,81 +171,127 @@
     return element;
   }
 
-  function pointOnCurve(start, curve, position) {
-    const remaining = 1 - position;
-    const first = remaining ** 3;
-    const second = 3 * remaining ** 2 * position;
-    const third = 3 * remaining * position ** 2;
-    const last = position ** 3;
-    return [
-      first * start[0] + second * curve[0] + third * curve[2] + last * curve[4],
-      first * start[1] + second * curve[1] + third * curve[3] + last * curve[5],
-    ];
+  function daisyMark() {
+    const mark = node("span", "daisy-mark");
+    mark.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 10; i++) {
+      const petal = node("i");
+      petal.style.transform = `rotate(${i * 36}deg)`;
+      mark.append(petal);
+    }
+    mark.append(node("b"));
+    return mark;
   }
 
-  function petalShape({ side, vertical }) {
-    const points = [[52, 46]];
-    const curves = [
-      [51, 36, 55, 24, 65, 15], [75, 6, 86, 4, 93, 12],
-      [100, 20, 96, 32, 87, 38], [78, 45, 66, 49, 55, 49],
-      [53, 49, 52, 48, 52, 46],
-    ];
-    for (const curve of curves) {
-      const origin = points.at(-1);
-      for (let i = 1; i <= 18; i++) points.push(pointOnCurve(origin, curve, i / 18));
+  function renderHero() {
+    const bio = content.about;
+    const section = node("section", "hero");
+    const inner = node("div", "hero-inner");
+    const copy = node("div", "hero-copy");
+    const name = bio.basic[0].value.zh;
+    const greeting = node("p", "hero-greeting", language === "zh" ? `嗨，我是${name}！` : "Hi, I’m");
+    const title = node("h1", "hero-name", bio.displayName);
+    title.lang = "en";
+    const intro = node("p", "hero-intro");
+    const lines = language === "zh"
+      ? ["我做海外品牌营销、社媒与社区运营，", "也拍纪录片和短片。"]
+      : ["I work in global brand marketing, social media and community building. I also make films."];
+    for (const line of lines) intro.append(node("span", "", line));
+
+    const actions = node("div", "hero-actions");
+    const jump = link(route(null, null, "projects"), t(words.viewWork), "ink-button");
+    jump.append(icon("down"));
+    const talk = link(route(null, null, "contact"), t(words.contact), "talk-link");
+    talk.append(icon("out"));
+    actions.append(jump, talk);
+    copy.append(greeting, title, intro, actions);
+
+    const art = node("figure", "hero-art");
+    const portrait = image(bio.portrait.src, t(bio.portrait.alt), "hero-photo");
+    portrait.loading = "eager";
+    portrait.decoding = "sync";
+    portrait.fetchPriority = "high";
+    portrait.width = bio.portrait.width;
+    portrait.height = bio.portrait.height;
+    const halo = node("div", "sun");
+    const doodles = node("div", "doodles");
+    doodles.setAttribute("aria-hidden", "true");
+    doodles.innerHTML = `<svg viewBox="0 0 560 540" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M418 95q12-23 23-38m-3 53q21-15 40-23m-29 44 34-5"/>
+      <path class="swoop" d="M-64 327C-18 347 52 327 54 291C56 256 15 273 26 297C38 324 113 307 143 245M112 257l33-16 2 32"/>
+      <path class="glint" d="M490 253q1 39 33 45-34 7-36 42-3-37-32-43 32-6 35-44Z"/>
+      <path class="glint" d="M139 66q0 27 24 32-25 3-26 27-2-21-23-26 23-7 25-33Z"/>
+    </svg>`;
+    art.append(halo, portrait, doodles);
+    inner.append(copy, art);
+    section.append(inner);
+    return section;
+  }
+
+  function icon(direction) {
+    const arrow = node("span", "direction direction-" + direction);
+    arrow.setAttribute("aria-hidden", "true");
+    return arrow;
+  }
+
+  function renderShowcase() {
+    const work = node("section", "home-projects");
+    work.id = "projects";
+    work.tabIndex = -1;
+    work.dataset.sectionAnchor = "";
+    work.setAttribute("aria-labelledby", "projects-title");
+    const bar = node("div", "work-bar");
+    const title = node("h2", "work-heading", t(words.personalWork));
+    title.id = "projects-title";
+    const filters = node("div", "work-filters");
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", t(words.sections));
+    const gallery = node("div", "work-gallery");
+    const all = { id: "all", label: { zh: "全部", en: "All" } };
+    for (const { id, label } of [all, ...categories]) {
+      const button = node("button", "", t(label));
+      button.type = "button";
+      button.dataset.category = id;
+      button.addEventListener("click", () => {
+        history.replaceState({ ...history.state, workFilter: id }, "");
+        renderedLocation.workFilter = id;
+        filterWork(id);
+      }, { signal: pageEvents.signal });
+      filters.append(button);
     }
-    const polygon = points.map(([x, y]) => {
-      return `${(50 + side * (x - 50)).toFixed(2)}% ${(50 - vertical * (y - 50)).toFixed(2)}%`;
-    });
-    return `polygon(${polygon.join(",")})`;
+    for (const { id } of categories) {
+      for (const project of content[id].projects) {
+        const card = projectCard(id, project, "showcase");
+        card.dataset.category = id;
+        const film = project.blocks.find(block => block.type === "film-media" || (block.type === "video" && block.feishuUrl));
+        if (film) {
+          const play = node("button", "preview-play", t({ zh: "播放成片", en: "Play film" }));
+          play.type = "button";
+          play.setAttribute("aria-label", t(words.play) + " " + t(film.video?.caption || film.caption));
+          play.setAttribute("aria-haspopup", "dialog");
+          play.addEventListener("click", () => openFilm(film.video || film), { signal: pageEvents.signal });
+          card.append(play);
+        }
+        gallery.append(card);
+      }
+    }
+    function filterWork(id) {
+      for (const button of filters.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.category === id));
+      }
+      for (const card of gallery.children) {
+        card.hidden = id !== "all" && card.dataset.category !== id;
+      }
+    }
+    filterWork(history.state?.workFilter || "all");
+    bar.append(title, filters);
+    work.append(bar, gallery);
+    return work;
   }
 
   function renderHome() {
     const home = node("div", "home");
-    const intro = renderAbout();
-    const jump = textLink(route(null, null, "projects"), words.personalWork);
-    jump.classList.add("home-project-jump");
-    const arrow = node("span", "scroll-arrow");
-    arrow.setAttribute("aria-hidden", "true");
-    const action = node("span", "scroll-copy");
-    action.append(jump.firstElementChild, node("small", "", t(words.scrollDown)));
-    jump.append(arrow, action);
-    intro.append(jump);
-
-    const projects = node("section", "page home-projects");
-    projects.id = "projects";
-    projects.tabIndex = -1;
-    projects.dataset.sectionAnchor = "";
-    projects.setAttribute("aria-labelledby", "projects-title");
-    const title = node("h2", "", t(words.personalWork));
-    title.id = "projects-title";
-    const flower = node("nav", "flower");
-    flower.setAttribute("aria-label", t(words.sections));
-    flower.setAttribute("aria-describedby", "flower-instruction");
-    for (const petal of petals) {
-      const entry = link(route(petal.id), null, "petal");
-      entry.style.clipPath = petalShape(petal);
-      entry.style.setProperty("--label-x", `${50 + 27 * petal.side}%`);
-      entry.style.setProperty("--label-y", `${50 + 25 * petal.vertical}%`);
-      entry.style.setProperty("--move-x", `${5 * petal.side}px`);
-      entry.style.setProperty("--move-y", `${4 * petal.vertical}px`);
-      entry.style.setProperty("--tint", petal.tint);
-      entry.style.setProperty("--ink-color", petal.ink);
-      entry.style.setProperty("--ink-angle", petal.angle);
-      const label = node("span", "petal-label");
-      label.append(node("span", "link-label", t(petal.label)));
-      entry.append(label);
-      flower.append(entry);
-    }
-    const center = node("div", "flower-core");
-    center.setAttribute("aria-hidden", "true");
-    flower.append(center);
-    const hint = node("p", "section-hint", t(words.flowerHint));
-    hint.id = "flower-instruction";
-    const workLink = textLink(route("work"), words.allWork);
-    workLink.classList.add("home-archive-link");
-    projects.append(title, flower, hint, workLink);
-    home.append(intro, projects);
+    home.append(renderHero(), renderShowcase(), renderAbout());
     if (content.about.contact.email) home.append(renderContact(content.about.contact.email));
     return home;
   }
@@ -293,18 +337,26 @@
       row.append(node("dt", "", t(item.label)), value);
       facts.append(row);
     }
-    basic.append(node("h2", "", t(bio.basicTitle)), facts);
+    basic.append(node("h3", "", t(bio.basicTitle)), facts);
 
     const experience = node("section", "about-experience");
     const roles = node("ul", "about-roles");
     for (const item of bio.experience) {
       const row = node("li");
       const role = [t(item.role), t(item.status)].filter(Boolean).join(" · ");
-      row.append(node("strong", "", t(item.organization)), " ", node("span", "about-role", role));
+      const company = node("strong", "", t(item.organization));
+      if (item.caseStudy) {
+        const entry = link(route(...item.caseStudy), "", "experience-case");
+        entry.append(company, icon("out"));
+        row.append(entry);
+      } else {
+        row.append(company);
+      }
+      row.append(" ", node("span", "about-role", role));
       if (item.period) row.append(node("span", "experience-period", t(item.period)));
       roles.append(row);
     }
-    experience.append(node("h2", "", t(bio.experienceTitle)), roles);
+    experience.append(node("h3", "", t(bio.experienceTitle)), roles);
 
     const portrait = node("figure", "about-portrait");
     const photo = image(bio.portrait.src, t(bio.portrait.alt));
@@ -319,12 +371,14 @@
       const section = node("section", "about-detail");
       const items = node("ul");
       for (const item of group.items) items.append(node("li", "", t(item)));
-      section.append(node("h2", "", t(group.title)), items);
+      section.append(node("h3", "", t(group.title)), items);
       details.append(section);
     }
 
-    const title = heading(words.about, null, [words.aboutIntro]);
-    title.querySelector("h1").id = "about-title";
+    const title = node("header", "heading");
+    const aboutTitle = node("h2", "", t(words.about));
+    aboutTitle.id = "about-title";
+    title.append(aboutTitle, node("p", "intro", t(words.aboutIntro)));
     const { email, resume } = bio.contact;
     title.classList.add("about-heading");
     const actions = node("div", "about-actions");
@@ -373,14 +427,16 @@
     return section;
   }
 
-  function projectCard(categoryId, project, isArchive = false) {
+  function projectCard(categoryId, project, layout = "section") {
     const card = node("article", "project-card");
     const entry = link(route(categoryId, project.id), null, "project-link");
     const visual = node("div", "project-visual");
-    const archiveCover = isArchive ? project.archiveCover : undefined;
-    const logo = !isArchive && project.cardLogo;
+    const isShowcase = layout === "showcase";
+    const useArchive = layout === "archive" || (isShowcase && !project.archiveCover?.background);
+    const archiveCover = useArchive ? project.archiveCover : undefined;
+    const logo = layout === "section" && project.cardLogo;
     const cover = archiveCover?.src || logo || project.cover;
-    const contain = archiveCover ? archiveCover.background : !logo && project.containCover;
+    const contain = archiveCover ? archiveCover.background : !isShowcase && !logo && project.containCover;
     const thumb = node("div", "project-thumb" + (logo ? " is-brand-logo" : ""));
     if (archiveCover?.background) {
       thumb.classList.add("is-extended-cover");
@@ -388,13 +444,16 @@
     }
     thumb.append(image(cover, "", contain ? "full-image" : ""));
     visual.append(thumb);
-    if (project.coverCaption) visual.append(node("small", "project-cover-note", t(project.coverCaption)));
+    if (project.coverCaption && !isShowcase) visual.append(node("small", "project-cover-note", t(project.coverCaption)));
     const summary = node("div", "project-summary");
-    const title = node(isArchive ? "h3" : "h2");
+    if (isShowcase) summary.append(node("span", "work-type", t(content[categoryId].title)));
+    const title = node(layout === "section" ? "h2" : "h3");
     title.append(node("span", "link-label", t(project.title)));
     summary.append(title);
     if (project.cardMeta) summary.append(node("p", "project-meta", t(project.cardMeta)));
-    if (project.tease) summary.append(node("p", "", t(project.tease)));
+    const description = isShowcase ? project.highlight || project.tease : project.tease;
+    if (description) summary.append(node("p", "", t(description)));
+    if (isShowcase) summary.append(icon("out"));
     entry.append(visual, summary);
     card.append(entry);
     return card;
@@ -413,13 +472,13 @@
   function renderArchive() {
     const page = node("section", "page archive-page");
     page.append(breadcrumb(), heading(words.allWork));
-    for (const { id, label } of petals) {
+    for (const { id, label } of categories) {
       const group = node("section", "archive-group");
       const groupTitle = node("h2", "archive-group-title", t(label));
       groupTitle.id = `archive-${id}`;
       group.setAttribute("aria-labelledby", groupTitle.id);
       const cards = node("div", "projects project-index is-archive");
-      for (const project of content[id].projects) cards.append(projectCard(id, project, true));
+      for (const project of content[id].projects) cards.append(projectCard(id, project, "archive"));
       group.append(groupTitle, cards);
       page.append(group);
     }
@@ -498,6 +557,44 @@
     figure.append(video);
     if (block.caption) figure.append(node("figcaption", "", t(block.caption)));
     return figure;
+  }
+
+  function openFilm(block) {
+    const viewer = node("dialog", "film-viewer");
+    viewer.setAttribute("aria-label", t(block.caption));
+    const close = node("button", "viewer-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", t({ zh: "关闭", en: "Close" }));
+    const figure = renderVideo(block);
+    const video = figure.querySelector("video");
+    const message = node("p", "viewer-status");
+    message.setAttribute("role", "status");
+    const waiting = window.setTimeout(() => {
+      message.textContent = t({ zh: "视频正在加载，也可以在飞书观看。", en: "Still loading. You can also watch on Feishu." });
+    }, 4000);
+    video.addEventListener("playing", () => {
+      clearTimeout(waiting);
+      message.textContent = "";
+    });
+    video.querySelector("source").addEventListener("error", () => {
+      clearTimeout(waiting);
+      message.textContent = t({ zh: "加载失败，请在飞书观看成片。", en: "Video unavailable. Watch on Feishu." });
+    });
+    close.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+    viewer.addEventListener("close", () => {
+      clearTimeout(waiting);
+      video.pause();
+      viewer.remove();
+    });
+    viewer.append(close, figure, message);
+    app.append(viewer);
+    viewer.showModal();
+    video.play().catch(() => {
+      if (viewer.open) message.textContent = t({ zh: "点击播放器继续观看，或选择飞书观看。", en: "Press play or watch on Feishu." });
+    });
   }
 
   function renderFilmMedia(block) {
@@ -888,7 +985,7 @@
     const intro = project.heroIntro || (project.showTease !== false && project.tease);
     page.append(breadcrumb(categoryId, category), heading(project.heroTitle || project.title, project.subtitle, [intro], project.alternateTitle));
     page.append(renderCaseBody(categoryId, project));
-    const projects = petals.flatMap(({ id }) => content[id].projects.map(item => ({ categoryId: id, project: item })));
+    const projects = categories.flatMap(({ id }) => content[id].projects.map(item => ({ categoryId: id, project: item })));
     const next = projects[projects.findIndex(item => item.project === project) + 1];
     const related = node("nav", "related");
     related.setAttribute("aria-label", t(words.sections));
@@ -906,17 +1003,29 @@
     return page;
   }
 
-  function renderNavigation(categoryId, project, isArchive) {
+  function renderNavigation() {
     workNavigation.setAttribute("aria-label", t(words.sections));
-    workToggle.textContent = t(words.work);
-    const archiveLink = textLink(route("work"), words.allWork);
-    if (isArchive) archiveLink.setAttribute("aria-current", "page");
-    const categoryLinks = petals.map(({ id, label }) => {
-      const entry = textLink(route(id), label);
-      if (id === categoryId) entry.setAttribute("aria-current", project ? "location" : "page");
-      return entry;
-    });
-    workNavigation.replaceChildren(archiveLink, ...categoryLinks);
+    workToggle.textContent = t({ zh: "菜单", en: "Menu" });
+    const work = textLink(route(null, null, "projects"), words.work);
+    if (history.state?.fromGallery && scrollPositions.has(history.state.fromGallery)) {
+      work.addEventListener("click", event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        history.back();
+      }, { signal: pageEvents.signal });
+    }
+    workNavigation.replaceChildren(
+      work,
+      textLink(route(null, null, "about"), words.about),
+      textLink(route(null, null, "contact"), { zh: "联系我", en: "Contact" }),
+    );
+    const resume = content.about.contact.resume;
+    const download = textLink(resume.src, { zh: "下载简历", en: "Résumé" }, true);
+    download.download = resume.filename;
+    download.classList.add("resume-link");
+    download.append(icon("down"));
+    header.querySelector(".resume-link")?.remove();
+    languages.after(download);
   }
 
   function render() {
@@ -927,7 +1036,7 @@
     const { categoryId, category, project, isArchive, missing } = readRoute();
     document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
     document.body.classList.toggle("is-home", !category && !isArchive && !missing);
-    renderNavigation(categoryId, project, isArchive);
+    renderNavigation();
     languages.setAttribute("aria-label", t(words.language));
     for (const button of languageButtons) button.setAttribute("aria-pressed", String(button.dataset.language === language));
 
@@ -960,8 +1069,9 @@
     }
     if (!activate && !languageChanged && renderedLocation?.hash === hash && renderedLocation.entry === entry) return;
     const samePage = renderedLocation?.path === path;
-    renderedLocation = { hash, path, entry };
-    if (!samePage || languageChanged) render();
+    const filterChanged = history.state?.workFilter !== renderedLocation?.workFilter;
+    renderedLocation = { hash, path, entry, workFilter: history.state?.workFilter };
+    if (!samePage || languageChanged || filterChanged) render();
     const savedScroll = restore ? scrollPositions.get(entry) : undefined;
     if (savedScroll !== undefined) {
       window.scrollTo(0, savedScroll);
@@ -1041,12 +1151,12 @@
       const brightness = random();
       const value = brightness < .55 ? 81 : 255;
       im.data[i] = im.data[i + 1] = im.data[i + 2] = value;
-      im.data[i + 3] = Math.floor(random() ** 2 * (value === 81 ? 26 : 56));
+      im.data[i + 3] = Math.floor(random() ** 2 * (value === 81 ? 13 : 24));
     }
     ctx.putImageData(im, 0, 0);
     ctx.lineWidth = .52;
     for (let i = 0; i < 2100; i++) {
-      ctx.strokeStyle = i % 2 ? "#967f5a11" : "#fff7de65";
+      ctx.strokeStyle = i % 2 ? "#967f5a0a" : "#fff7de29";
       const x = random() * size;
       const y = random() * size;
       ctx.beginPath();
@@ -1072,7 +1182,12 @@
     event.preventDefault();
     rememberScroll();
     const hash = anchor.getAttribute("href");
-    if (location.hash !== hash) history.pushState({ portfolioEntry: ++nextHistoryId }, "", hash);
+    if (location.hash !== hash) {
+      const state = { portfolioEntry: ++nextHistoryId };
+      if (anchor.closest(".work-gallery")) state.fromGallery = renderedLocation.entry;
+      if (app.querySelector(".home") && hash.startsWith("#/?section=")) state.workFilter = history.state.workFilter;
+      history.pushState(state, "", hash);
+    }
     showLocation({ activate: true });
   });
   app.addEventListener("play", event => {
@@ -1084,6 +1199,7 @@
   window.addEventListener("scroll", rememberScroll, { passive: true });
   window.addEventListener("popstate", () => showLocation({ restore: true }));
   window.addEventListener("hashchange", () => showLocation());
+  header.querySelector(".site-brand").prepend(daisyMark());
   addPaperGrain();
   writeLanguageUrl();
   showLocation();

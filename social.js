@@ -62,6 +62,10 @@ window.portfolioContent = window.portfolioContent || {};
       {
         id: 'xtool',
         title: { zh: 'xTool 海外社媒运营', en: 'xTool Global Social Media' },
+        highlight: {
+          zh: "负责两个海外 TikTok 账号的选题、拍摄和复盘，参与策划的母亲节系列获得 288 万次播放。",
+          en: "I worked on two TikTok accounts, from concepts to performance reviews. The Mother’s Day series I helped plan drew 2.88M views.",
+        },
         tease: {
           zh: '运营两个处在不同增长阶段的 TikTok 账号，测试选题和拍法，确定帐号内容支柱，也参与重要节日的营销策划。',
           en: 'I ran two TikTok accounts at different stages of growth, testing topics and formats to establish what each account should post. I also helped plan campaigns for major holidays.',
@@ -305,6 +309,10 @@ window.portfolioContent = window.portfolioContent || {};
         heroTitle: { zh: '《舌尖上的中国》', en: 'A Bite of China' },
         subtitle: { zh: '新媒体运营实习 · 2024.08–12', en: 'Social media internship · Aug–Dec 2024' },
         heroIntro: biteHeroIntro,
+        highlight: {
+          zh: "把纪录片片段剪成适合社媒的短视频，也参与品牌短片策划。实习期间，团队共创的 54 条视频累计播放超过 2.3 亿次。",
+          en: "I recut documentary footage for social media and helped plan branded shorts. Our team’s 54 videos reached over 230M views across platforms.",
+        },
         tease: {
           zh: '参与账号日常运营，也为合作品牌策划短片，寻找既能讲清产品卖点、又符合《舌尖》调性的创意。',
           en: 'I helped run the social accounts and develop short films for brand partners, finding ideas that communicated what makes a product distinctive in the show’s own voice.',

@@ -14,6 +14,10 @@ window.portfolioContent.strategy = {
     {
       id: "palmx",
       title: { zh: "PalmX 品牌策略与上市前规划", en: "PalmX Brand Strategy and Pre-launch Planning" },
+      highlight: {
+        zh: "从珠宝打样等使用场景切入，梳理桌面 CNC 的品牌定位。同期从零搭建五个海外账号，三个月自然播放量超过 42 万。",
+        en: "I shaped the positioning for a desktop CNC brand around real uses like jewelry prototyping. I also launched five social accounts that drew 420K+ organic views in three months.",
+      },
       tease: {
         zh: "为桌面 CNC 品牌梳理双语品牌定位、产品表达，以及从 CES 到 Kickstarter 的传播方案。",
         en: "Bilingual positioning and product messaging for a desktop CNC brand, with a communications plan from CES to Kickstarter.",
@@ -188,6 +192,10 @@ window.portfolioContent.community = {
     {
       id: "bambu-lab",
       title: { zh: "Bambu Lab · 海外社区运营", en: "Bambu Lab · Overseas Community Operations" },
+      highlight: {
+        zh: "运营 Reddit 和 Discord 社区，把用户反馈整理成日报。与团队策划执行的三场活动累计吸引 6,000 多人参与。",
+        en: "I ran Reddit and Discord communities and turned user feedback into a daily digest. Three events I co-organized drew over 6,000 participants.",
+      },
       tease: {
         zh: "在 Bambu Lab，我负责 Reddit 和 Discord 的日常运营，也参与社区活动、创作者合作和用户反馈跟进。",
         en: "At Bambu Lab, I ran day-to-day operations on Reddit and Discord and worked on community events, creator partnerships and user feedback.",
